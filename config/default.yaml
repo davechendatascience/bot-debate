@@ -1,0 +1,38 @@
+# Bot Debate Default Configuration
+
+debate:
+  max_rounds: 20
+  score_threshold: 0.7
+  topic: "The impact of AI on employment"
+  
+providers:
+  perplexity:
+    model: "sonar-reasoning"
+    api_key: "${PERPLEXITY_API_KEY}"
+    max_tokens: 1000
+    temperature: 0.7
+  
+  openai:
+    model: "gpt-4"
+    api_key: "${OPENAI_API_KEY}"
+    max_tokens: 1000
+    temperature: 0.7
+  
+  anthropic:
+    model: "claude-3-sonnet-20240229"
+    api_key: "${ANTHROPIC_API_KEY}"
+    max_tokens: 1000
+    temperature: 0.7
+
+logging:
+  level: "INFO"
+  use_rich: true
+  show_time: true
+  show_path: true
+
+context:
+  max_tokens: 8000
+  recent_rounds: 10  # Increased due to 250-word argument limits
+  max_rounds_in_memory: 15  # Keep more rounds in memory
+  compression_threshold: 0.8
+  argument_word_limit: 250  # Each argument limited to 250 words
